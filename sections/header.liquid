@@ -1,0 +1,198 @@
+{%- liquid
+  assign transparent = false
+  if section.settings.transparent_on_home and request.page_type == 'index'
+    assign transparent = true
+  endif
+  assign menu = section.settings.menu
+  assign secondary_menu = section.settings.secondary_menu
+-%}
+
+<header
+  class="site-header site-header--{{ section.settings.layout }}{% if transparent %} site-header--transparent{% endif %}{% if section.settings.sticky %} site-header--sticky{% endif %}{% if settings.logo_inverse != blank %} has-inverse-logo{% endif %}"
+  data-header
+>
+  <div class="site-header__inner page-width">
+    <div class="site-header__start">
+      <button type="button" class="icon-button site-header__menu-toggle" aria-controls="MobileMenu" aria-expanded="false" data-menu-open>
+        <span class="visually-hidden">{{ 'accessibility.open_menu' | t }}</span>
+        {% render 'icon', icon: 'menu' %}
+      </button>
+
+      {%- if menu != blank -%}
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="site-nav__list" role="list">
+            {%- for link in menu.links -%}
+              <li class="site-nav__item{% if link.links != blank %} has-dropdown{% endif %}">
+                <a href="{{ link.url }}" class="site-nav__link{% if link.child_active or link.active %} is-active{% endif %}">
+                  {{ link.title }}
+                </a>
+                {%- if link.links != blank -%}
+                  <div class="mega-menu">
+                    <div class="mega-menu__inner page-width">
+                      {%- for child in link.links -%}
+                        <div class="mega-menu__column">
+                          <a href="{{ child.url }}" class="mega-menu__title subheading">{{ child.title }}</a>
+                          {%- if child.links != blank -%}
+                            <ul role="list">
+                              {%- for grandchild in child.links -%}
+                                <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                      {%- if section.settings.mega_image != blank -%}
+                        <a class="mega-menu__promo" href="{{ section.settings.mega_link | default: '#' }}">
+                          <div class="media media--portrait">
+                            {{ section.settings.mega_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '25vw', widths: '400, 600, 800' }}
+                          </div>
+                          {%- if section.settings.mega_caption != blank -%}
+                            <span class="subheading">{{ section.settings.mega_caption | escape }}</span>
+                          {%- endif -%}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ routes.root_url }}" class="site-header__logo" style="--logo-width: {{ settings.logo_width }}px">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: class: 'site-header__logo-image', alt: shop.name, widths: '200, 400, 600', sizes: '300px' }}
+        {%- if settings.logo_inverse != blank -%}
+          {{ settings.logo_inverse | image_url: width: 600 | image_tag: class: 'site-header__logo-image site-header__logo-image--inverse', alt: shop.name, widths: '200, 400, 600', sizes: '300px' }}
+        {%- endif -%}
+      {%- else -%}
+        <span class="site-header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="site-header__end">
+      {%- if secondary_menu != blank -%}
+        <nav class="site-nav site-nav--secondary" aria-label="Secondary">
+          <ul class="site-nav__list" role="list">
+            {%- for link in secondary_menu.links -%}
+              <li class="site-nav__item"><a href="{{ link.url }}" class="site-nav__link">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <button type="button" class="icon-button" data-search-open aria-controls="SearchDrawer">
+        <span class="visually-hidden">{{ 'general.search' | t }}</span>
+        {% render 'icon', icon: 'search' %}
+      </button>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-button site-header__account">
+          <span class="visually-hidden">{{ 'header.account' | t }}</span>
+          {% render 'icon', icon: 'account' %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="icon-button site-header__cart" data-cart-open>
+        <span class="visually-hidden">{{ 'header.cart' | t }}</span>
+        {% render 'icon', icon: 'cart' %}
+        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-label="{{ 'accessibility.cart_count' | t: count: cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer drawer--left" id="MobileMenu" data-drawer="menu" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" tabindex="-1">
+    <div class="drawer__header">
+      <span class="subheading">{{ 'general.menu' | t }}</span>
+      <button type="button" class="icon-button" data-drawer-close>
+        <span class="visually-hidden">{{ 'general.close' | t }}</span>
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+    <div class="drawer__body">
+      {%- if menu != blank -%}
+        <ul class="mobile-nav" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              {%- if link.links != blank -%}
+                <details class="mobile-nav__details">
+                  <summary class="mobile-nav__link">{{ link.title }} {% render 'icon', icon: 'plus' %}</summary>
+                  <ul role="list" class="mobile-nav__sub">
+                    <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if secondary_menu != blank -%}
+        <ul class="mobile-nav mobile-nav--secondary" role="list">
+          {%- for link in secondary_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="drawer__footer">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="link-underline">{{ 'header.account' | t }}</a>
+      {%- endif -%}
+      {% render 'social-icons' %}
+    </div>
+  </div>
+</div>
+
+<div class="drawer drawer--top" id="SearchDrawer" data-drawer="search" aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}" tabindex="-1">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form page-width">
+      <input type="hidden" name="type" value="product">
+      <label for="HeaderSearch" class="visually-hidden">{{ 'general.search' | t }}</label>
+      <input id="HeaderSearch" class="search-form__input" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}" autocomplete="off">
+      <button type="submit" class="icon-button">
+        <span class="visually-hidden">{{ 'general.search' | t }}</span>
+        {% render 'icon', icon: 'search' %}
+      </button>
+      <button type="button" class="icon-button" data-drawer-close>
+        <span class="visually-hidden">{{ 'general.close' | t }}</span>
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "logo-center",
+      "options": [
+        { "value": "logo-center", "label": "Logo center, menu left" },
+        { "value": "logo-left", "label": "Logo left, menu center" }
+      ]
+    },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "link_list", "id": "secondary_menu", "label": "Secondary menu", "info": "Shown next to the icons on desktop." },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "transparent_on_home", "label": "Transparent over homepage hero", "default": true },
+    { "type": "header", "content": "Mega menu promotion" },
+    { "type": "image_picker", "id": "mega_image", "label": "Image" },
+    { "type": "text", "id": "mega_caption", "label": "Caption", "default": "The new season" },
+    { "type": "url", "id": "mega_link", "label": "Link" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

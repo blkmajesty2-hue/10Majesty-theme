@@ -1,0 +1,17 @@
+<div class="form-row">
+  <input type="text" name="address[first_name]" value="{{ form.first_name }}" placeholder="{{ 'customer.register.first_name' | t }}" aria-label="{{ 'customer.register.first_name' | t }}" autocomplete="given-name">
+  <input type="text" name="address[last_name]" value="{{ form.last_name }}" placeholder="{{ 'customer.register.last_name' | t }}" aria-label="{{ 'customer.register.last_name' | t }}" autocomplete="family-name">
+</div>
+<input type="text" name="address[company]" value="{{ form.company }}" placeholder="{{ 'customer.addresses.company' | t }}" aria-label="{{ 'customer.addresses.company' | t }}" autocomplete="organization">
+<input type="text" name="address[address1]" value="{{ form.address1 }}" placeholder="{{ 'customer.addresses.address1' | t }}" aria-label="{{ 'customer.addresses.address1' | t }}" autocomplete="address-line1">
+<input type="text" name="address[address2]" value="{{ form.address2 }}" placeholder="{{ 'customer.addresses.address2' | t }}" aria-label="{{ 'customer.addresses.address2' | t }}" autocomplete="address-line2">
+<div class="form-row">
+  <input type="text" name="address[city]" value="{{ form.city }}" placeholder="{{ 'customer.addresses.city' | t }}" aria-label="{{ 'customer.addresses.city' | t }}" autocomplete="address-level2">
+  <input type="text" name="address[zip]" value="{{ form.zip }}" placeholder="{{ 'customer.addresses.zip' | t }}" aria-label="{{ 'customer.addresses.zip' | t }}" autocomplete="postal-code">
+</div>
+<label class="visually-hidden" for="AddressCountry-{{ id }}">{{ 'customer.addresses.country' | t }}</label>
+<select id="AddressCountry-{{ id }}" name="address[country]" data-default="{{ form.country }}">{{ all_country_option_tags }}</select>
+<input type="text" name="address[province]" value="{{ form.province }}" placeholder="{{ 'customer.addresses.province' | t }}" aria-label="{{ 'customer.addresses.province' | t }}" autocomplete="address-level1">
+<input type="tel" name="address[phone]" value="{{ form.phone }}" placeholder="{{ 'customer.addresses.phone' | t }}" aria-label="{{ 'customer.addresses.phone' | t }}" autocomplete="tel">
+<label class="checkbox">{{ form.set_as_default_checkbox }} {{ 'customer.addresses.set_default' | t }}</label>
+<button type="submit" class="button">{{ 'customer.addresses.save' | t }}</button>

@@ -1,0 +1,105 @@
+<footer class="site-footer scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="site-footer__grid">
+      {%- for block in section.blocks -%}
+        <div class="site-footer__block site-footer__block--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'text' -%}
+              {%- if block.settings.title != blank -%}
+                <p class="site-footer__title subheading">{{ block.settings.title | escape }}</p>
+              {%- endif -%}
+              <div class="rte">{{ block.settings.text }}</div>
+              {%- if block.settings.show_social -%}
+                {% render 'social-icons' %}
+              {%- endif -%}
+            {%- when 'links' -%}
+              <details class="site-footer__collapsible" open>
+                <summary class="site-footer__title subheading">{{ block.settings.menu.title | default: block.settings.title }}</summary>
+                <ul role="list" class="site-footer__links">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- when 'newsletter' -%}
+              <p class="site-footer__title subheading">{{ block.settings.title | escape }}</p>
+              <div class="rte">{{ block.settings.text }}</div>
+              {% form 'customer', class: 'newsletter-form', id: 'FooterNewsletter' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="form-success">{{ 'general.newsletter_success' | t }}</p>
+                {%- else -%}
+                  {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+                  <div class="newsletter-form__field">
+                    <label for="FooterEmail" class="visually-hidden">{{ 'general.email' | t }}</label>
+                    <input id="FooterEmail" type="email" name="contact[email]" placeholder="{{ 'general.email' | t }}" required autocomplete="email">
+                    <button type="submit" aria-label="{{ 'general.subscribe' | t }}">{% render 'icon', icon: 'arrow-right' %}</button>
+                  </div>
+                {%- endif -%}
+              {% endform %}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ section.settings.copyright | escape }}</p>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="payment-icons" role="list">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select", "id": "scheme", "label": "Color scheme", "default": "dark",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "alt", "label": "Alternate" },
+        { "value": "dark", "label": "Dark" }
+      ]
+    },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "About" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Luxury streetwear built on confidence, ambition and individuality.</p>" },
+        { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Newsletter" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Early access to drops, private sales and stories from the studio.</p>" }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Majesty",
+    "theme_version": "1.0.0",
+    "theme_author": "BLK Majesty",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "image_picker", "id": "logo_inverse", "label": "Logo on transparent header", "info": "Shown over hero images when the header is transparent." },
+      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 5, "unit": "px", "default": 140 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32px .png recommended" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "header", "content": "Base" },
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#f1f1ee" },
+      { "type": "color", "id": "color_background_alt", "label": "Alternate background", "default": "#e6e5e0" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#090909" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#090909" },
+      { "type": "color", "id": "color_sale", "label": "Sale price", "default": "#a3201d" },
+      { "type": "header", "content": "Buttons" },
+      { "type": "color", "id": "color_button", "label": "Button background", "default": "#090909" },
+      { "type": "color", "id": "color_button_text", "label": "Button text", "default": "#f1f1ee" },
+      { "type": "header", "content": "Dark sections" },
+      { "type": "color", "id": "color_dark_background", "label": "Dark background", "default": "#090909" },
+      { "type": "color", "id": "color_dark_text", "label": "Dark text", "default": "#f1f1ee" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "header", "content": "Headings" },
+      { "type": "font_picker", "id": "type_heading_font", "label": "Font", "default": "playfair_display_n4" },
+      { "type": "range", "id": "heading_scale", "label": "Size scale", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 },
+      { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase headings", "default": false },
+      { "type": "header", "content": "Body" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Font", "default": "outfit_n4" },
+      { "type": "range", "id": "body_scale", "label": "Size scale", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100 }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1800, "step": 20, "unit": "px", "default": 1600 },
+      { "type": "range", "id": "button_radius", "label": "Button corner radius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 0 },
+      { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 0 },
+      { "type": "checkbox", "id": "animations", "label": "Reveal sections on scroll", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select", "id": "card_image_ratio", "label": "Image ratio", "default": "portrait",
+        "options": [
+          { "value": "natural", "label": "Natural" },
+          { "value": "square", "label": "Square" },
+          { "value": "portrait", "label": "Portrait" }
+        ]
+      },
+      { "type": "checkbox", "id": "card_show_secondary_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_show_vendor", "label": "Show vendor", "default": false },
+      { "type": "checkbox", "id": "card_show_badges", "label": "Show sale and sold out badges", "default": true }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ]
+      },
+      { "type": "checkbox", "id": "cart_show_note", "label": "Enable order notes", "default": false },
+      { "type": "text", "id": "cart_free_shipping_text", "label": "Cart message", "default": "Complimentary shipping on all orders over $150" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram_link", "label": "Instagram", "info": "https://instagram.com/yourbrand" },
+      { "type": "text", "id": "social_tiktok_link", "label": "TikTok" },
+      { "type": "text", "id": "social_facebook_link", "label": "Facebook" },
+      { "type": "text", "id": "social_pinterest_link", "label": "Pinterest" },
+      { "type": "text", "id": "social_youtube_link", "label": "YouTube" },
+      { "type": "text", "id": "social_twitter_link", "label": "X (Twitter)" }
+    ]
+  }
+]

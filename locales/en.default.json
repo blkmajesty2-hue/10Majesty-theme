@@ -1,0 +1,170 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "search": "Search",
+    "menu": "Menu",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "view_all": "View all",
+    "continue_shopping": "Continue shopping",
+    "back_to_home": "Back to home",
+    "password_title": "Opening soon",
+    "password_enter": "Enter store using password",
+    "password_label": "Password",
+    "password_submit": "Enter",
+    "newsletter_success": "Thanks for subscribing.",
+    "email": "Email",
+    "subscribe": "Subscribe",
+    "read_more": "Read more",
+    "no_results": "No results found."
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_menu": "Open menu",
+    "cart_count": "{{ count }} items in cart",
+    "slide": "Slide {{ number }}",
+    "quantity_decrease": "Decrease quantity",
+    "quantity_increase": "Increase quantity",
+    "remove": "Remove"
+  },
+  "header": {
+    "cart": "Cart",
+    "account": "Account",
+    "search_placeholder": "Search for products"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "on_sale": "Sale",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from_price": "From {{ price }}",
+      "tax_included": "Tax included.",
+      "shipping_at_checkout": "Shipping calculated at checkout.",
+      "view_details": "View full details",
+      "you_may_also_like": "You may also like"
+    }
+  },
+  "collections": {
+    "empty": "This collection is empty.",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "sort_by": "Sort by",
+    "filter": "Filter",
+    "clear_all": "Clear all",
+    "apply": "Apply"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "note": "Order note",
+    "taxes_note": "Taxes and shipping calculated at checkout.",
+    "view_cart": "View cart",
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total"
+  },
+  "blogs": {
+    "article": {
+      "by_author": "by {{ author }}",
+      "back_to_blog": "Back to {{ title }}",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    }
+  },
+  "search": {
+    "title": "Search",
+    "results_for": "Results for “{{ terms }}”"
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist."
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "create": "Create account",
+      "guest": "Continue as guest",
+      "recover_title": "Reset your password",
+      "recover_text": "We will send you an email to reset your password.",
+      "recover_submit": "Submit",
+      "cancel": "Cancel"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "My account",
+      "logout": "Log out",
+      "orders": "Order history",
+      "no_orders": "You haven't placed any orders yet.",
+      "details": "Account details",
+      "addresses": "View addresses",
+      "order": "Order",
+      "date": "Date",
+      "payment": "Payment",
+      "fulfillment": "Fulfillment",
+      "total": "Total"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "default": "Default",
+      "save": "Save address",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country",
+      "province": "Province",
+      "zip": "Postal code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address"
+    },
+    "reset_password": {
+      "title": "Reset password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    }
+  }
+}

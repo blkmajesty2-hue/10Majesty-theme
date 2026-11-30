@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-1": { "type": "slide", "settings": { "subheading": "The Monochrome Drop", "heading": "Own the night", "button_label": "Shop the collection", "button_label_2": "Discover", "alignment": "bottom-left", "overlay": 25 } },
+        "slide-2": { "type": "slide", "settings": { "subheading": "Essentials", "heading": "Quiet confidence", "button_label": "Shop essentials", "alignment": "bottom-left", "overlay": 25 } }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": { "height": "full", "autoplay": true, "autoplay_speed": 6 }
+    },
+    "intro": {
+      "type": "rich-text",
+      "blocks": {
+        "sub": { "type": "subheading", "settings": { "text": "Manifesto" } },
+        "head": { "type": "heading", "settings": { "heading": "Made for those who lead with presence, not noise.", "size": "lg" } },
+        "btn": { "type": "button", "settings": { "label": "Read our story", "style": "link" } }
+      },
+      "block_order": ["sub", "head", "btn"],
+      "settings": { "alignment": "center", "scheme": "light" }
+    },
+    "new-arrivals": {
+      "type": "featured-collection",
+      "settings": { "subheading": "Shop", "heading": "New arrivals", "products_to_show": 8, "columns": 4, "layout": "carousel", "scheme": "light" }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Hoodies" } },
+        "c2": { "type": "collection", "settings": { "title": "Tees" } },
+        "c3": { "type": "collection", "settings": { "title": "Accessories" } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": { "subheading": "Explore", "heading": "Shop by category", "style": "overlay", "image_ratio": "portrait", "scheme": "light" }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": { "subheading": "Our story", "heading": "No noise.\nJust presence.", "image_position": "left", "button_label": "Discover", "button_style": "link", "scheme": "alt" }
+    },
+    "campaign": {
+      "type": "video",
+      "settings": { "subheading": "Campaign", "heading": "After dark", "button_label": "Shop the drop", "height": "large", "overlay": 30 }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": { "subheading": "Most wanted", "heading": "Bestsellers", "products_to_show": 4, "columns": 4, "layout": "grid", "header_alignment": "center", "scheme": "light" }
+    },
+    "press": {
+      "type": "logo-list",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "text": "Publication" } },
+        "l2": { "type": "logo", "settings": { "text": "Magazine" } },
+        "l3": { "type": "logo", "settings": { "text": "Journal" } },
+        "l4": { "type": "logo", "settings": { "text": "Review" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": { "heading": "As seen in", "scheme": "light" }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "The weight, the fit, the finish — everything feels considered. It looks better every time I wear it.", "author": "Verified customer" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "Understated in the best way. I get asked where it's from every time I wear it out.", "author": "Verified customer" } }
+      },
+      "block_order": ["t1", "t2"],
+      "settings": { "subheading": "What they say", "scheme": "alt" }
+    },
+    "promises": {
+      "type": "multicolumn",
+      "blocks": {
+        "p1": { "type": "column", "settings": { "title": "Complimentary shipping", "text": "<p>On all orders over $150, tracked to your door.</p>" } },
+        "p2": { "type": "column", "settings": { "title": "30-day returns", "text": "<p>Return unworn pieces within 30 days.</p>" } },
+        "p3": { "type": "column", "settings": { "title": "Secure payment", "text": "<p>Every transaction is encrypted and protected.</p>" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "alignment": "center", "scheme": "light" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "subheading": "The inner circle", "heading": "First to know", "scheme": "dark" }
+    }
+  },
+  "order": ["slideshow", "intro", "new-arrivals", "categories", "story", "campaign", "bestsellers", "press", "testimonials", "promises", "newsletter"]
+}

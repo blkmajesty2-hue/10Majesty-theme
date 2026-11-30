@@ -1,0 +1,30 @@
+<article class="article">
+  {%- if article.image -%}
+    <div class="article__hero media media--wide">
+      {{ article.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '800, 1400, 2000, 2400', sizes: '100vw' }}
+    </div>
+  {%- endif -%}
+  <div class="section">
+    <div class="page-width page-width--narrow">
+      <header class="text-center page-title">
+        <p class="subheading">{{ article.published_at | time_tag: format: 'date' }}</p>
+        <h1 class="heading heading--xl">{{ article.title | escape }}</h1>
+        {%- if section.settings.show_author -%}
+          <p class="subheading">{{ 'blogs.article.by_author' | t: author: article.author }}</p>
+        {%- endif -%}
+      </header>
+      <div class="rte">{{ article.content }}</div>
+      <p class="article__back"><a href="{{ blog.url }}" class="link-underline">{{ 'blogs.article.back_to_blog' | t: title: blog.title }}</a></p>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false }
+  ]
+}
+{% endschema %}

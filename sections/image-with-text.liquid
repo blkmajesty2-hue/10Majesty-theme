@@ -1,0 +1,88 @@
+<section class="section scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="image-with-text image-with-text--{{ section.settings.image_position }}" data-reveal>
+      <div class="image-with-text__media">
+        <div class="media media--{{ section.settings.image_ratio }}">
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw' }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- if section.settings.image_2 != blank -%}
+          <div class="image-with-text__media-secondary media media--portrait">
+            {{ section.settings.image_2 | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '25vw' }}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="image-with-text__content text-{{ section.settings.text_alignment }}">
+        {%- if section.settings.subheading != blank -%}
+          <p class="subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="heading heading--lg">{{ section.settings.heading | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="{% if section.settings.button_style == 'link' %}link-underline{% else %}button{% endif %}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "class": "section-image-with-text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_2", "label": "Overlapping second image", "info": "Optional — adds an editorial layered look." },
+    {
+      "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "portrait",
+      "options": [
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape" }
+      ]
+    },
+    {
+      "type": "select", "id": "image_position", "label": "Image position", "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Our story" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "No noise. Just presence." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pieces made to be worn with intention. Heavyweight fabrics, precise cuts and a palette that never asks for attention — it simply commands it.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Discover" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "button_style", "label": "Button style", "default": "link",
+      "options": [
+        { "value": "button", "label": "Solid" },
+        { "value": "link", "label": "Underlined link" }
+      ]
+    },
+    {
+      "type": "select", "id": "text_alignment", "label": "Text alignment", "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "select", "id": "scheme", "label": "Color scheme", "default": "light",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "alt", "label": "Alternate" },
+        { "value": "dark", "label": "Dark" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

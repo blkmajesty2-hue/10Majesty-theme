@@ -1,0 +1,14 @@
+<ul class="social-icons" role="list">
+  {%- assign networks = 'instagram,tiktok,facebook,pinterest,youtube,twitter' | split: ',' -%}
+  {%- for network in networks -%}
+    {%- assign key = 'social_' | append: network | append: '_link' -%}
+    {%- assign link = settings[key] -%}
+    {%- if link != blank -%}
+      <li>
+        <a href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">
+          {% render 'icon', icon: network %}
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

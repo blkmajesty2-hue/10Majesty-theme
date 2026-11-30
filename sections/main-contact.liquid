@@ -1,0 +1,30 @@
+<section class="section">
+  <div class="page-width page-width--narrow">
+    <h1 class="heading heading--lg text-center page-title">{{ page.title | escape }}</h1>
+    {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+    {%- form 'contact', class: 'form-stack' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-success">{{ section.settings.success | escape }}</p>
+      {%- elsif form.errors -%}
+        <p class="form-error">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <div class="form-row">
+        <input type="text" name="contact[name]" placeholder="Name" aria-label="Name" value="{{ form.name }}">
+        <input type="email" name="contact[email]" placeholder="Email" aria-label="Email" value="{{ form.email }}" required>
+      </div>
+      <input type="tel" name="contact[phone]" placeholder="Phone" aria-label="Phone" value="{{ form.phone }}">
+      <textarea name="contact[body]" rows="6" placeholder="Message" aria-label="Message">{{ form.body }}</textarea>
+      <button type="submit" class="button">Send</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "class": "section-main-contact",
+  "settings": [
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for reaching out. We'll reply within 24 hours." }
+  ]
+}
+{% endschema %}

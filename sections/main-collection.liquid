@@ -1,0 +1,102 @@
+<section class="collection-hero{% if section.settings.show_image and collection.image %} collection-hero--image scheme-overlay{% endif %}">
+  {%- if section.settings.show_image and collection.image -%}
+    <div class="collection-hero__media">
+      {{ collection.image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '800, 1400, 2000, 2400', sizes: '100vw' }}
+    </div>
+  {%- endif -%}
+  <div class="page-width text-center collection-hero__content">
+    <p class="subheading">{{ 'collections.products_count' | t: count: collection.products_count }}</p>
+    <h1 class="heading heading--xl">{{ collection.title }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="rte collection-hero__description">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <section class="section section--tight" data-collection>
+    <div class="page-width">
+      <form class="collection-toolbar" data-filter-form>
+        {%- if section.settings.enable_filtering -%}
+          <div class="collection-toolbar__filters">
+            {%- for filter in collection.filters -%}
+              <details class="filter-dropdown">
+                <summary class="subheading">
+                  {{ filter.label }}
+                  {%- if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}
+                  {% render 'icon', icon: 'chevron' %}
+                </summary>
+                <div class="filter-dropdown__panel">
+                  {%- case filter.type -%}
+                    {%- when 'list', 'boolean' -%}
+                      {%- for value in filter.values -%}
+                        <label class="filter-dropdown__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          {{ value.label }} <span>({{ value.count }})</span>
+                        </label>
+                      {%- endfor -%}
+                    {%- when 'price_range' -%}
+                      <div class="filter-dropdown__price">
+                        <input type="number" name="{{ filter.min_value.param_name }}" placeholder="0" min="0" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %} aria-label="Min">
+                        <span>–</span>
+                        <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" min="0" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %} aria-label="Max">
+                      </div>
+                  {%- endcase -%}
+                  <button type="submit" class="button button--small">{{ 'collections.apply' | t }}</button>
+                </div>
+              </details>
+            {%- endfor -%}
+            {%- assign has_active = false -%}
+            {%- for filter in collection.filters -%}
+              {%- if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value -%}{%- assign has_active = true -%}{%- endif -%}
+            {%- endfor -%}
+            {%- if has_active -%}
+              <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="link-underline">{{ 'collections.clear_all' | t }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.enable_sorting -%}
+          <div class="collection-toolbar__sort">
+            <label for="SortBy" class="subheading">{{ 'collections.sort_by' | t }}</label>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <select name="sort_by" id="SortBy" data-autosubmit>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+      </form>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="product-grid" style="--columns: {{ section.settings.columns }}">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="text-center empty-state">{{ 'collections.empty' | t }}</p>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image as banner", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Products per row (desktop)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true }
+  ]
+}
+{% endschema %}

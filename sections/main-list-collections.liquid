@@ -1,0 +1,31 @@
+<section class="section">
+  <div class="page-width">
+    <h1 class="heading heading--xl text-center page-title">{{ section.settings.title | escape }}</h1>
+    <div class="collection-list collection-list--overlay" style="--columns: 3">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}" class="collection-tile">
+          <div class="collection-tile__media media media--portrait">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 990px) 33vw, 100vw' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="collection-tile__content">
+            <h2 class="heading heading--md">{{ collection.title | escape }}</h2>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "class": "section-main-list-collections",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Collections" }
+  ]
+}
+{% endschema %}

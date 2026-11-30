@@ -1,0 +1,33 @@
+<section class="section scheme-{{ section.settings.scheme }}" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      <div class="section-header section-header--center">
+        <h2 class="heading heading--lg">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="product-grid product-grid--carousel" style="--columns: 4">
+        {%- for product in recommendations.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "class": "section-recommendations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Complete the look" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 10, "step": 1, "default": 4 },
+    {
+      "type": "select", "id": "scheme", "label": "Color scheme", "default": "light",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "alt", "label": "Alternate" },
+        { "value": "dark", "label": "Dark" }
+      ]
+    }
+  ]
+}
+{% endschema %}

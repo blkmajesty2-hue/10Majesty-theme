@@ -1,0 +1,47 @@
+<section class="video-section video-section--{{ section.settings.height }}" data-reveal>
+  <div class="video-section__media" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '2000x', class: 'video-section__video' }}
+    {%- elsif section.settings.cover != blank -%}
+      {{ section.settings.cover | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '800, 1400, 2000, 2400', sizes: '100vw' }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="video-section__content page-width text-center">
+    {%- if section.settings.subheading != blank -%}
+      <p class="subheading">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="heading heading--xl">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button button--light">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Background video",
+  "class": "section-video",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Video", "info": "Upload an MP4. Plays muted on loop." },
+    { "type": "image_picker", "id": "cover", "label": "Fallback image" },
+    { "type": "range", "id": "overlay", "label": "Overlay opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 25 },
+    {
+      "type": "select", "id": "height", "label": "Height", "default": "large",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" }
+      ]
+    },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Campaign" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "After dark" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Watch the film" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Background video" }]
+}
+{% endschema %}

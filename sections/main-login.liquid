@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="page-width page-width--xs">
+    <div id="RecoverForm" class="account-form" hidden>
+      <h1 class="heading heading--lg text-center">{{ 'customer.login.recover_title' | t }}</h1>
+      <p class="text-center">{{ 'customer.login.recover_text' | t }}</p>
+      {%- form 'recover_customer_password', class: 'form-stack' -%}
+        {%- if form.posted_successfully? -%}<p class="form-success">{{ 'customer.login.recover_text' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <input type="email" name="email" placeholder="{{ 'customer.login.email' | t }}" aria-label="{{ 'customer.login.email' | t }}" autocomplete="email" required>
+        <button type="submit" class="button button--full">{{ 'customer.login.recover_submit' | t }}</button>
+        <a href="#login" class="link-underline" data-toggle-recover>{{ 'customer.login.cancel' | t }}</a>
+      {%- endform -%}
+    </div>
+
+    <div id="LoginForm" class="account-form">
+      <h1 class="heading heading--lg text-center">{{ 'customer.login.title' | t }}</h1>
+      {%- form 'customer_login', class: 'form-stack' -%}
+        {%- if form.errors -%}<p class="form-error">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <input type="email" name="customer[email]" placeholder="{{ 'customer.login.email' | t }}" aria-label="{{ 'customer.login.email' | t }}" autocomplete="email" required>
+        <input type="password" name="customer[password]" placeholder="{{ 'customer.login.password' | t }}" aria-label="{{ 'customer.login.password' | t }}" autocomplete="current-password" required>
+        <a href="#recover" class="link-underline" data-toggle-recover>{{ 'customer.login.forgot' | t }}</a>
+        <button type="submit" class="button button--full">{{ 'customer.login.submit' | t }}</button>
+        <a href="{{ routes.account_register_url }}" class="button button--outline button--full">{{ 'customer.login.create' | t }}</a>
+      {%- endform -%}
+      {%- if shop.checkout.guest_login -%}
+        {%- form 'guest_login', class: 'form-stack' -%}
+          <button type="submit" class="button button--outline button--full">{{ 'customer.login.guest' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "settings": []
+}
+{% endschema %}

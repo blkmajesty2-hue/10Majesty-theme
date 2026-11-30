@@ -1,0 +1,54 @@
+<section class="section scheme-{{ section.settings.scheme }}" data-reveal>
+  <div class="page-width page-width--narrow text-center">
+    {%- if section.settings.subheading != blank -%}
+      <p class="subheading">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    <div class="testimonials" data-slideshow data-autoplay="{{ section.settings.autoplay_speed }}">
+      {%- for block in section.blocks -%}
+        <figure class="testimonials__item slideshow__slide{% if forloop.first %} is-active{% endif %}" data-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <blockquote class="heading heading--md testimonials__quote">“{{ block.settings.quote | escape }}”</blockquote>
+          <figcaption class="subheading">{{ block.settings.author | escape }}</figcaption>
+        </figure>
+      {%- endfor -%}
+      {%- if section.blocks.size > 1 -%}
+        <div class="testimonials__nav">
+          <button type="button" class="icon-button" data-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', icon: 'arrow-left' %}</button>
+          <button type="button" class="icon-button" data-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', icon: 'arrow-right' %}</button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "class": "section-testimonials",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "What they say" },
+    { "type": "range", "id": "autoplay_speed", "label": "Change every", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 7 },
+    {
+      "type": "select", "id": "scheme", "label": "Color scheme", "default": "alt",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "alt", "label": "Alternate" },
+        { "value": "dark", "label": "Dark" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The weight, the fit, the finish — everything feels considered. It's the first hoodie I've owned that looks better every time I wear it." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Verified customer" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Testimonials", "blocks": [{ "type": "testimonial" }, { "type": "testimonial" }] }
+  ]
+}
+{% endschema %}
